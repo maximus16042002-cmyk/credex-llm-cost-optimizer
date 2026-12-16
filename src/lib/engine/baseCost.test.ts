@@ -15,6 +15,7 @@ const testModel: Model = {
     cachedInputPerM: 0.5,
     cacheWritePerM: null,
     batchDiscount: 0.5,
+    batchStacksWithCache: true,
   },
 };
 
