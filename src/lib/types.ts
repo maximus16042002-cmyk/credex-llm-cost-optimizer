@@ -8,7 +8,7 @@ export const PROVIDERS = [
   "google",
   "mistral",
   "deepseek",
-  "groq", // hosts open-weight models (Llama etc.)
+  "groq", // hosts open-weight models (gpt-oss, Qwen). Its Llama models have no public price.
 ] as const;
 export type ProviderId = (typeof PROVIDERS)[number];
 
@@ -34,9 +34,10 @@ export type QualityRequirement = (typeof QUALITY_REQUIREMENTS)[number];
 export interface ModelPricing {
   inputPerM: number;
   outputPerM: number;
-  cachedInputPerM: number | null; // price of a cache hit (read)
-  cacheWritePerM: number | null; // extra cost to write the cache, if the provider charges it
-  batchDiscount: number | null; // e.g. 0.5 means batch costs 50% of list price
+  cachedInputPerM: number | null; // price of a cache hit (read). null = no caching offered
+  cacheWritePerM: number | null; // price to write the cache. null = writes cost the normal input price
+  batchDiscount: number | null; // share taken off list price, e.g. 0.5 = half price. null = no batch API
+  batchStacksWithCache: boolean; // can a batch request also get the cached price? (Groq says no)
 }
 
 export interface Model {
