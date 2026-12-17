@@ -45,3 +45,6 @@ next-env.d.ts
 
 # assignment brief (kept locally for reference, not published)
 /brief/
+
+# local editor/agent settings
+/.claude/
